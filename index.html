@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>KnowledgeHub Library — IBM Cognos Analytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">📚</div>
+      <div>
+        <div class="brand-name">KnowledgeHub</div>
+        <div class="brand-sub">IBM Cognos Analytics · Case Study</div>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="#overview">Overview</a>
+      <a href="#q1">Reporting</a>
+      <a href="#q4">Exploration</a>
+      <a href="#q5">Dashboard</a>
+      <a href="#q6">Story</a>
+    </nav>
+    <div class="ibm-tag">IBM</div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Annual Library Review · Cognos Analytics</div>
+    <h1 class="hero-title">Knowledge<br/><em>Hub</em><br/><span class="hero-sub-title">Library Analytics</span></h1>
+    <p class="hero-desc">IBM Cognos Analytics case study covering Book Circulation, Overdue Management, Member Behaviour Analysis, and Digital Resource Adoption across library branches.</p>
+    <div class="hero-tags">
+      <span>Reporting</span><span>Exploration</span><span>Dashboard</span><span>Story Making</span>
+    </div>
+    <a href="#overview" class="hero-btn">Begin Case Study ↓</a>
+  </div>
+  <div class="hero-kpis">
+    <div class="hkpi"><div class="hkpi-v">12,480</div><div class="hkpi-l">Active Members</div></div>
+    <div class="hkpi warn"><div class="hkpi-v">18.4%</div><div class="hkpi-l">Overdue Rate</div></div>
+    <div class="hkpi"><div class="hkpi-v">6</div><div class="hkpi-l">Branches</div></div>
+    <div class="hkpi accent"><div class="hkpi-v">₹2.3L</div><div class="hkpi-l">Fines Collected</div></div>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview" class="section">
+  <div class="wrap">
+    <div class="stag">Real-Time Business Scenario</div>
+    <h2 class="stitle">Library Network Overview</h2>
+    <div class="two-col">
+      <div class="prose">
+        <p>KnowledgeHub is a multi-branch public library network managing physical, digital, and audio book collections. Member satisfaction varies across branches, and management has raised concerns over rising overdue rates and inconsistent fine collection.</p>
+        <p>IBM Cognos Analytics is deployed to monitor book circulation, member behaviour, overdue trends, and digital resource adoption across all branches.</p>
+      </div>
+      <div class="dataset-card">
+        <div class="dc-title">📦 Dataset Available</div>
+        <ul class="dc-list">
+          <li>Book ID, Book Title, Author, Genre, Language, Publication Year, Format (Physical/Digital/Audio)</li>
+          <li>Issue Date, Due Date, Return Date, Days Overdue (calc.), Fine Amount, Fine Paid Flag</li>
+          <li>Branch City, Librarian Name, Renewals Count, Member Login Frequency (Digital), Member Satisfaction Score</li>
+          <li>Member ID, Name, Age Group, Membership Type, Issue History</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Q1 — BOOK CIRCULATION REPORT ===== -->
+<section id="q1" class="section alt">
+  <div class="wrap">
+    <div class="stag">Q1 · Reporting</div>
+    <h2 class="stitle">Book Circulation Report</h2>
+    <p class="sdesc">Grouped by Genre &amp; Branch — Total Issues, Returns, Overdue Count, Fine Collected. Conditional Styling: Overdue Count &gt;50 → Red · 20–50 → Amber · &lt;20 → Green.</p>
+
+    <!-- Report Header -->
+    <div class="report-header">
+      <div>
+        <div class="report-lib">KnowledgeHub Library Network</div>
+        <div class="report-period">Report Period: January – March 2026</div>
+      </div>
+      <div class="report-meta">Book Antiqua · Size 11 · Confidential</div>
+    </div>
+
+    <div class="ctrl-bar">
+      <label>Branch: <select id="branchFilter" onchange="filterCirc()">
+        <option value="all">All Branches</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Bengaluru">Bengaluru</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Kolkata">Kolkata</option>
+      </select></label>
+      <label>Genre: <select id="genreFilter" onchange="filterCirc()">
+        <option value="all">All Genres</option>
+        <option value="Fiction">Fiction</option>
+        <option value="Science">Science</option>
+        <option value="History">History</option>
+        <option value="Self-Help">Self-Help</option>
+        <option value="Children">Children</option>
+      </select></label>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="dtbl" id="circTable">
+        <thead><tr>
+          <th>Branch</th><th>Genre</th><th>Total Issues</th><th>Total Returns</th><th>Overdue Count</th><th>Fine Collected (₹)</th>
+        </tr></thead>
+        <tbody id="circBody"></tbody>
+      </table>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-card"><canvas id="circChart"></canvas></div>
+      <div class="insight-box">
+        <div class="ibtitle">Key Insights</div>
+        <ul class="iblist">
+          <li>Chennai Fiction shows <span class="red">62 overdues</span> — needs attention</li>
+          <li>Bengaluru Science: <span class="green">only 11 overdues</span> — model branch</li>
+          <li>Self-Help drives highest fine collection at ₹48,200</li>
+          <li>Mumbai Children section: lowest return compliance</li>
+        </ul>
+        <div class="legend-group">
+          <span class="lg green">■ &lt;20 On Track</span>
+          <span class="lg amber">■ 20–50 Monitor</span>
+          <span class="lg red">■ &gt;50 Critical</span>
+        </div>
+        <div class="report-footer-note">Footer: Page [N] · KnowledgeHub Annual Report</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Q2 — OVERDUE MEMBERS REPORT ===== -->
+<section id="q2" class="section">
+  <div class="wrap">
+    <div class="stag">Q2 · Reporting</div>
+    <h2 class="stitle">Overdue Members Report</h2>
+    <p class="sdesc">Member ID · Name · Book Title · Days Overdue · Fine Amount · Fine Paid Status. Unpaid fines with Days Overdue &gt;30 highlighted in Red Bold. Outstanding Fine = Fine Amount where Fine Paid = No.</p>
+
+    <div class="tbl-wrap">
+      <table class="dtbl" id="overdueTable">
+        <thead><tr>
+          <th>Member ID</th><th>Name</th><th>Book Title</th><th>Days Overdue</th><th>Fine Amount (₹)</th><th>Fine Paid</th><th>Outstanding Fine (₹)</th>
+        </tr></thead>
+        <tbody id="overdueBody"></tbody>
+      </table>
+    </div>
+
+    <div class="branch-summary-title">Branch-wise Outstanding Fines Summary</div>
+    <div class="tbl-wrap">
+      <table class="dtbl">
+        <thead><tr><th>Branch</th><th>Total Outstanding Fine (₹)</th></tr></thead>
+        <tbody id="branchFineBody"></tbody>
+      </table>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-card"><canvas id="overdueChart"></canvas></div>
+      <div class="insight-box">
+        <div class="ibtitle">Overdue Summary</div>
+        <ul class="iblist">
+          <li><span class="red bold">12 members</span> with &gt;30 days overdue, unpaid</li>
+          <li>Total outstanding fines: <span class="red">₹24,650</span></li>
+          <li>Chennai branch: highest outstanding balance</li>
+          <li>Fiction genre: top overdue book category</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Q3 — FORMAT DISTRIBUTION VISUAL ===== -->
+<section id="q3" class="section alt">
+  <div class="wrap">
+    <div class="stag">Q3 · Reporting</div>
+    <h2 class="stitle">Book Format Distribution</h2>
+    <p class="sdesc">Interactive chart for Branch Librarians — select chart type (Bar/Pie) to view Format Distribution by Branch &amp; Genre. Genres with issues &lt;20/month highlighted in Amber.</p>
+
+    <div class="ctrl-bar">
+      <label>Chart Type: <select id="fmtChartType" onchange="renderFormatChart()">
+        <option value="bar">Bar Chart</option>
+        <option value="pie">Pie Chart</option>
+      </select></label>
+      <label>Member Type: <select id="memberTypeFilter" onchange="renderFormatChart()">
+        <option value="all">All Members</option>
+        <option value="Student">Student</option>
+        <option value="Professional">Professional</option>
+        <option value="Senior">Senior</option>
+      </select></label>
+      <label>Month: <select id="monthFilter" onchange="renderFormatChart()">
+        <option value="all">All Months</option>
+        <option value="Jan">January</option>
+        <option value="Feb">February</option>
+        <option value="Mar">March</option>
+      </select></label>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-card tall"><canvas id="formatChart"></canvas></div>
+      <div class="insight-box">
+        <div class="ibtitle">Format Highlights</div>
+        <ul class="iblist">
+          <li>Physical books: <span class="green">58%</span> of all borrowings</li>
+          <li>Digital adoption rising — <span class="accent-text">32% share</span></li>
+          <li>Audio books: 10% — highest in Bengaluru</li>
+          <li><span class="amber">Audio &lt;20/month</span> in 4 of 6 branches</li>
+        </ul>
+        <div class="annotation-box">
+          📌 Most Borrowed Genre: <strong>Fiction</strong><br/>
+          🏆 Highest Digital Adoption: <strong>Bengaluru</strong>
+        </div>
+        <div class="amber-note">⚠ Amber = Issues &lt; 20/month</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Q4 — EXPLORATION ===== -->
+<section id="q4" class="section">
+  <div class="wrap">
+    <div class="stag">Q4 · Exploration</div>
+    <h2 class="stitle">KnowledgeHub Dataset Exploration</h2>
+    <p class="sdesc">Which Age Groups borrow the most? How does Member Login Frequency correlate with borrowing? Is overdue behaviour linked to Membership Type?</p>
+
+    <div class="explore-grid">
+      <div class="chart-card"><canvas id="ageGroupChart"></canvas><div class="clabel">Books Borrowed by Age Group</div></div>
+      <div class="chart-card"><canvas id="loginCorrelChart"></canvas><div class="clabel">Login Frequency vs Books Borrowed</div></div>
+      <div class="chart-card"><canvas id="memberOverdueChart"></canvas><div class="clabel">Overdue Rate by Membership Type</div></div>
+      <div class="insight-box full-w">
+        <div class="ibtitle">Exploration Findings</div>
+        <ul class="iblist horiz">
+          <li>Age group 25–35 borrows the most — <span class="green">avg 8.4 books/quarter</span></li>
+          <li>High login frequency members return books <span class="green">2.1 days earlier</span> on average</li>
+          <li>Guest members show <span class="red">3.2× higher overdue rate</span> than Premium members</li>
+          <li>Senior members prefer Physical books; Students dominate Digital borrowing</li>
+          <li>Positive correlation r=0.74 between digital login freq. and overall borrowing volume</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Q5 — DASHBOARD ===== -->
+<section id="q5" class="section alt">
+  <div class="wrap">
+    <div class="stag">Q5 · Dashboard</div>
+    <h2 class="stitle">Library Operations Dashboard</h2>
+
+    <div class="dash-filters">
+      <span class="df-label">Filter by:</span>
+      <button class="dbtn active" onclick="setDashFilter('all',this)">All</button>
+      <button class="dbtn" onclick="setDashFilter('Chennai',this)">Chennai</button>
+      <button class="dbtn" onclick="setDashFilter('Mumbai',this)">Mumbai</button>
+      <button class="dbtn" onclick="setDashFilter('Delhi',this)">Delhi</button>
+      <button class="dbtn" onclick="setDashFilter('Bengaluru',this)">Bengaluru</button>
+      <span style="width:1px;height:20px;background:#2a3048;margin:0 6px;"></span>
+      <button class="dbtn" onclick="setDashFilter('Jan',this)">Jan</button>
+      <button class="dbtn" onclick="setDashFilter('Feb',this)">Feb</button>
+      <button class="dbtn" onclick="setDashFilter('Mar',this)">Mar</button>
+    </div>
+
+    <!-- KPI Tiles -->
+    <div class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-icon">👥</div>
+        <div class="kpi-val" id="kpiMembers">12,480</div>
+        <div class="kpi-name">Total Active Members</div>
+      </div>
+      <div class="kpi-tile accent-tile">
+        <div class="kpi-icon">📖</div>
+        <div class="kpi-val" id="kpiBooks">3,840</div>
+        <div class="kpi-name">Books Circulated This Month</div>
+      </div>
+      <div class="kpi-tile warn-tile">
+        <div class="kpi-icon">⏰</div>
+        <div class="kpi-val" id="kpiOverdue">18.4%</div>
+        <div class="kpi-name">Overdue Rate %</div>
+      </div>
+      <div class="kpi-tile good-tile">
+        <div class="kpi-icon">₹</div>
+        <div class="kpi-val" id="kpiFine">2,31,400</div>
+        <div class="kpi-name">Fine Collected (₹)</div>
+      </div>
+    </div>
+
+    <!-- Dashboard Charts -->
+    <div class="dash-charts">
+      <div class="chart-card"><canvas id="dashGenreBar"></canvas><div class="clabel">Fine Collected by Genre (₹)</div></div>
+      <div class="chart-card"><canvas id="dashTrendLine"></canvas><div class="clabel">Monthly Circulation Trend</div></div>
+      <div class="chart-card small-card"><canvas id="dashFormatPie"></canvas><div class="clabel">Book Format Distribution</div></div>
+    </div>
+
+    <!-- Overdue Alert Table -->
+    <div class="alert-section">
+      <div class="alert-hdr">⚠ Alert: Members with &gt;30 Days Overdue</div>
+      <div class="tbl-wrap">
+        <table class="dtbl alert-tbl">
+          <thead><tr><th>Member ID</th><th>Name</th><th>Branch</th><th>Days Overdue</th><th>Outstanding Fine</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr class="overdue-crit"><td>MBR-0041</td><td class="bold">Ravi Kumar</td><td>Chennai</td><td class="red bold">45</td><td class="red bold">₹2,250</td><td><span class="badge red">Critical</span></td></tr>
+            <tr class="overdue-crit"><td>MBR-0087</td><td class="bold">Priya Nair</td><td>Mumbai</td><td class="red bold">38</td><td class="red bold">₹1,900</td><td><span class="badge red">Critical</span></td></tr>
+            <tr class="overdue-crit"><td>MBR-0123</td><td class="bold">Arjun Mehta</td><td>Delhi</td><td class="red bold">33</td><td class="red bold">₹1,650</td><td><span class="badge red">Critical</span></td></tr>
+            <tr><td>MBR-0205</td><td>Sneha Rao</td><td>Bengaluru</td><td class="amber">32</td><td class="amber">₹1,600</td><td><span class="badge amber">Warning</span></td></tr>
+            <tr><td>MBR-0318</td><td>Karthik S</td><td>Hyderabad</td><td class="amber">31</td><td class="amber">₹1,550</td><td><span class="badge amber">Warning</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Q6 — STORY MAKING ===== -->
+<section id="q6" class="section story-sec">
+  <div class="wrap">
+    <div class="stag">Q6 · Story Making</div>
+    <h2 class="stitle">KnowledgeHub Annual Library Review Story</h2>
+    <p class="sdesc">A 6-scene Cognos Story narrating the annual library performance — from network overview to actionable recommendations.</p>
+
+    <div class="story-controls">
+      <button class="s-btn" onclick="changeScene(-1)">← Prev</button>
+      <div class="s-dots" id="sDots"></div>
+      <button class="s-btn" onclick="changeScene(1)">Next →</button>
+    </div>
+    <div class="story-stage" id="storyStage"></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">KnowledgeHub Library Analytics</div>
+      <div class="footer-sub">IBM Cognos Analytics · AdroIT Technologies · Page 25</div>
+    </div>
+    <div class="footer-mods">
+      <span>Reporting</span><span>Exploration</span><span>Dashboard</span><span>Story Making</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
